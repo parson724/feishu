@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: feishu-bot
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: FEISHU_APP_ID
+        sync: false
+      - key: FEISHU_APP_SECRET
+        sync: false
+      - key: FEISHU_ACCESS_TOKEN
+        sync: false
+    healthCheckPath: /feishu/callback
